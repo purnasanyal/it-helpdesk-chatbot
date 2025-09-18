@@ -1,7 +1,6 @@
 import json
 import os
 import boto3
-from twilio.rest import Client
 from twilio.twiml.messaging_response import MessagingResponse
 
 BOT_NAME = os.environ.get("BOT_NAME")
@@ -28,7 +27,7 @@ def lambda_handler(event, context):
         )
         session_attributes = lex_session.get("sessionAttributes", {})
 
-    except Exception as e:
+    except Exception:
         remembered_slots = json.dumps(
             {
                 "VaccineType": None,
